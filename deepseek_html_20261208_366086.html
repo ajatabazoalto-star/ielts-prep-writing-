@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Writing — Nominalization &amp; Concession Bridges</title>
+<style>
+  :root{
+    --forest:#4a5d23; --forest-dark:#2f3d14; --terracotta:#c1502e; --terracotta-dark:#8a3719;
+    --cream:#f5f1e8; --cream-dark:#e8dfc9; --gold:#d4a574; --gold-dark:#a67c4a;
+    --green-ok:#2d6a4f; --red-bad:#9d2b1f; --ink:#2b2b2b; --muted:#7a7566;
+    --card:#fdfcf8; --shadow:0 8px 24px rgba(74,93,35,0.15);
+    --radius:16px;
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--cream);color:var(--ink);}
+  body{min-height:100vh;}
+  header.topbar{background:linear-gradient(135deg,var(--forest-dark) 0%, var(--forest) 100%);color:#fff;padding:16px 18px 12px;position:sticky;top:0;z-index:50;box-shadow:0 4px 18px rgba(0,0,0,.3);}
+  .topbar-inner{max-width:1150px;margin:0 auto;}
+  .badge{display:inline-block;background:var(--terracotta);color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;padding:5px 12px;border-radius:20px;text-transform:uppercase;margin-bottom:8px;}
+  header.topbar h1{margin:0 0 4px;font-size:clamp(18px,3.6vw,26px);}
+  header.topbar p{margin:0 0 12px;color:#d4c9a8;font-size:13px;}
+  nav.phasenav{display:flex;gap:6px;flex-wrap:wrap;}
+  nav.phasenav button{flex:1 1 100px;background:rgba(255,255,255,0.08);border:1px solid rgba(212,165,116,0.3);color:#e8dfc9;padding:8px 6px;border-radius:10px;font-size:10.5px;font-weight:600;cursor:pointer;transition:.2s;text-align:center;}
+  nav.phasenav button .num{display:block;font-size:9px;font-weight:800;color:var(--gold);letter-spacing:1px;margin-bottom:2px;}
+  nav.phasenav button.active{background:var(--terracotta);border-color:var(--terracotta);color:#fff;}
+  nav.phasenav button:hover:not(.active){background:rgba(212,165,116,0.2);}
+  .progress-outer{height:6px;background:rgba(212,165,116,0.25);border-radius:6px;margin-top:10px;overflow:hidden;}
+  .progress-inner{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--terracotta));transition:width .4s ease;}
+  main{max-width:1150px;margin:0 auto;padding:26px 18px 70px;}
+  .phase{display:none;animation:fadeIn .4s ease;}
+  .phase.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .phase-title{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+  .phase-title .bar{width:5px;height:26px;background:var(--terracotta);border-radius:3px;}
+  .phase-title h2{margin:0;font-size:clamp(19px,3.2vw,25px);color:var(--forest-dark);}
+  .phase-sub{color:var(--muted);margin:0 0 22px;font-size:14.5px;max-width:780px;}
+
+  /* ---------- WORD DOTS + STEPPER ---------- */
+  .word-dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;max-height:200px;overflow-y:auto;padding:4px;}
+  .word-dot{width:32px;height:32px;border-radius:50%;background:var(--cream-dark);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;cursor:pointer;border:2px solid transparent;flex-shrink:0;}
+  .word-dot.active{background:var(--terracotta);color:#fff;border-color:var(--terracotta);}
+  .stepper-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;max-width:680px;margin:0 auto;border:1px solid var(--cream-dark);}
+  .step-tags{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;justify-content:center;}
+  .step-tag{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:.5px;background:var(--cream);color:var(--muted);}
+  .step-tag.on{background:var(--forest);color:#fff;}
+  .stepper-image{width:260px;height:260px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#f0ebe0,#e8dfc9);border-radius:20px;margin-bottom:18px;overflow:hidden;box-shadow:0 4px 12px rgba(74,93,35,0.12);border:1px solid var(--cream-dark);}
+  .stepper-image svg{width:100%;height:100%;}
+  .stepper-text{font-size:clamp(16px,3vw,24px);font-weight:800;color:var(--forest-dark);margin-bottom:6px;min-height:36px;}
+  .stepper-hint{font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:16px;}
+  .stepper-controls{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap;justify-content:center;}
+  .nav-btn{background:var(--forest);color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13px;transition:.15s;}
+  .nav-btn:hover{background:var(--terracotta);}
+  .nav-btn.ghost{background:var(--cream);color:var(--forest-dark);}
+  .nav-btn.ghost:hover{background:var(--cream-dark);}
+  .nav-btn:disabled{opacity:.35;cursor:not-allowed;}
+  .speak-btn{background:var(--terracotta);border:none;color:#fff;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:17px;flex-shrink:0;transition:.15s;}
+  .speak-btn:hover{background:var(--forest);}
+  .mic-btn{width:56px;height:56px;border-radius:50%;background:var(--terracotta);color:#fff;border:none;font-size:24px;cursor:pointer;box-shadow:0 6px 18px rgba(193,80,46,.35);transition:.15s;}
+  .mic-btn:hover{transform:scale(1.06);}
+  .mic-btn.listening{animation:pulseMic 1s infinite;background:var(--terracotta-dark);}
+  .mic-btn.small{width:44px;height:44px;font-size:18px;box-shadow:0 4px 12px rgba(193,80,46,.3);}
+  @keyframes pulseMic{0%{box-shadow:0 0 0 0 rgba(193,80,46,.6);}70%{box-shadow:0 0 0 20px rgba(193,80,46,0);}100%{box-shadow:0 0 0 0 rgba(193,80,46,0);}}
+  .sp-transcript{min-height:24px;font-size:13px;color:var(--muted);font-style:italic;margin:8px 0;}
+  .sp-feedback{font-weight:800;font-size:14px;min-height:22px;}
+  .sp-feedback.ok{color:var(--green-ok);}
+  .sp-feedback.bad{color:var(--red-bad);}
+
+  /* ---------- MATCH ---------- */
+  .fb-progress{height:10px;background:var(--cream-dark);border-radius:8px;overflow:hidden;margin-bottom:22px;}
+  .fb-progress-inner{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--green-ok));transition:.4s;}
+  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;}
+  .match-item{background:#faf7f0;border:2px solid var(--cream-dark);border-radius:12px;padding:14px 12px;cursor:pointer;transition:.15s;font-weight:600;font-size:13px;text-align:center;min-height:50px;display:flex;align-items:center;justify-content:center;line-height:1.35;}
+  .match-item:hover{border-color:var(--terracotta);}
+  .match-item.selected{background:var(--terracotta);color:#fff;border-color:var(--terracotta);}
+  .match-item.matched{background:#e8f5ee;border-color:var(--green-ok);color:#1c5a3a;cursor:default;}
+  .match-item.wrong-match{background:#f8e5e0;border-color:var(--red-bad);color:#8a2318;animation:shake .3s ease;}
+  .match-item.def-item{font-size:12px;font-weight:500;text-align:left;justify-content:flex-start;}
+  .match-pair-status{font-weight:700;font-size:14px;min-height:24px;margin-top:12px;text-align:center;}
+
+  /* ---------- GENERIC EXERCISE CARD ---------- */
+  .fb-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;max-width:820px;margin:0 auto;border:1px solid var(--cream-dark);}
+  .fb-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:6px;}
+  .fb-num{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.5px;}
+  .fb-score{font-size:13px;font-weight:800;color:var(--green-ok);}
+  .casual-box{background:var(--cream);border-left:4px solid var(--gold);border-radius:10px;padding:14px 16px;font-size:14px;font-weight:700;color:var(--forest-dark);line-height:1.55;margin-bottom:18px;}
+  .casual-box .cb-tag{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--gold-dark);font-weight:800;margin-bottom:6px;}
+  .casual-box .cb-tag.red{color:var(--terracotta-dark);}
+  .casual-box em{color:var(--muted);font-style:normal;font-weight:600;font-size:12.5px;}
+  .fb-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;}
+  .fb-choices.long{grid-template-columns:1fr;}
+  .fb-choice{background:#faf7f0;border:2px solid var(--cream-dark);border-radius:12px;padding:12px 14px;font-weight:700;font-size:13px;cursor:pointer;text-align:center;transition:.15s;line-height:1.45;}
+  .fb-choices.long .fb-choice{text-align:left;}
+  .fb-choice:hover{border-color:var(--terracotta);}
+  .fb-choice.correct{background:#e8f5ee;border-color:var(--green-ok);color:#1c5a3a;animation:pop .3s ease;}
+  .fb-choice.wrong{background:#f8e5e0;border-color:var(--red-bad);color:#8a2318;animation:shake .3s ease;}
+  .fb-feedback{margin-top:16px;font-weight:700;font-size:14px;min-height:20px;}
+  .fb-feedback.ok{color:var(--green-ok);}
+  .fb-feedback.bad{color:var(--red-bad);}
+  @keyframes pop{0%{transform:scale(1);}50%{transform:scale(1.06);}100%{transform:scale(1);}}
+  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-8px);}75%{transform:translateX(8px);}}
+  .summary-card{text-align:center;}
+  .summary-card h3{margin:0 0 6px;font-size:23px;}
+  .summary-card .score-big{font-size:52px;font-weight:900;color:var(--terracotta);margin:8px 0;}
+  .summary-card .score-sub{color:var(--muted);font-size:14px;margin-bottom:18px;}
+  .summary-card.pass h3{color:var(--green-ok);}
+  .summary-card.fail h3{color:var(--red-bad);}
+
+  /* ---------- PARAGRAPH BUILDER ---------- */
+  .order-prompt{background:var(--cream);border-left:4px solid var(--terracotta);border-radius:10px;padding:14px 16px;font-size:13.5px;font-weight:600;color:var(--forest-dark);line-height:1.55;margin-bottom:18px;}
+  .order-prompt .op-tag{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--terracotta-dark);font-weight:800;margin-bottom:6px;}
+  .order-slots{display:flex;flex-direction:column;gap:10px;margin-bottom:18px;}
+  .order-slot{background:#faf7f0;border:2px dashed var(--cream-dark);border-radius:12px;padding:13px 14px;min-height:54px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--muted);transition:.2s;}
+  .order-slot .slot-num{width:24px;height:24px;border-radius:50%;background:var(--cream-dark);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;}
+  .order-slot.filled{background:#e8f5ee;border:2px solid var(--green-ok);color:#1c5a3a;}
+  .order-slot.filled .slot-num{background:var(--green-ok);color:#fff;}
+  .order-pool{display:flex;flex-direction:column;gap:8px;}
+  .order-chip{background:#faf7f0;border:2px solid var(--cream-dark);border-radius:12px;padding:12px 14px;font-size:13px;font-weight:600;cursor:pointer;text-align:left;transition:.15s;line-height:1.45;}
+  .order-chip:hover{border-color:var(--terracotta);background:#f5ede0;}
+  .order-chip.used{display:none;}
+  .order-chip.wrong{animation:shake .35s ease;border-color:var(--red-bad);background:#f8e5e0;}
+  .order-status{margin-top:16px;font-weight:800;font-size:14px;min-height:22px;}
+
+  /* ---------- COMPOSITION ---------- */
+  .comp-panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;max-width:880px;margin:0 auto;border:1px solid var(--cream-dark);}
+  .comp-prompt{background:var(--cream);border-left:5px solid var(--terracotta);border-radius:10px;padding:16px 18px;margin-bottom:16px;font-size:14px;line-height:1.6;color:var(--forest-dark);font-weight:700;}
+  .comp-prompt .p-tag{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--terracotta-dark);font-weight:800;margin-bottom:6px;}
+  .comp-tasklist{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-direction:column;gap:7px;}
+  .comp-tasklist li{font-size:13px;font-weight:600;color:var(--forest-dark);display:flex;gap:8px;align-items:flex-start;line-height:1.45;}
+  .comp-tasklist li::before{content:'▹';color:var(--terracotta);font-weight:900;flex-shrink:0;}
+  textarea.comp-textarea{width:100%;min-height:200px;border:2px solid var(--cream-dark);border-radius:12px;padding:14px 16px;font-family:inherit;font-size:14px;line-height:1.65;resize:vertical;background:#faf7f0;color:var(--ink);outline:none;transition:.15s;}
+  textarea.comp-textarea:focus{border-color:var(--terracotta);background:#fff;}
+  .comp-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0 18px;font-size:12.5px;font-weight:800;color:var(--muted);}
+  .comp-meta .wc-ok{color:var(--green-ok);}
+  .comp-meta .wc-bad{color:var(--red-bad);}
+  .comp-checks{display:grid;gap:8px;margin:18px 0;}
+  .check-item{display:flex;gap:10px;align-items:flex-start;background:#faf7f0;border:2px solid var(--cream-dark);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;color:var(--muted);line-height:1.4;}
+  .check-item.ok{border-color:var(--green-ok);background:#e8f5ee;color:#1c5a3a;}
+  .check-item.no{border-color:#e8c5bd;background:#fdf5f3;color:#8a2318;}
+  .check-item .ci-icon{font-weight:900;flex-shrink:0;}
+  .model-answer{display:none;background:var(--cream);border-left:5px solid var(--gold);border-radius:10px;padding:16px 18px;margin-top:16px;font-size:13.5px;line-height:1.7;color:var(--ink);}
+  .model-answer.show{display:block;}
+  .model-answer .ma-tag{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--gold-dark);font-weight:800;display:block;margin-bottom:8px;}
+
+  /* ---------- FINAL ---------- */
+  .final-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:36px 24px;border:1px solid var(--cream-dark);text-align:center;}
+  .final-card h3{font-size:24px;color:var(--forest-dark);margin:0 0 4px;}
+  .final-score-big{font-size:64px;font-weight:900;color:var(--terracotta);margin-bottom:4px;}
+  .final-score-sub{color:var(--muted);font-size:13px;margin-bottom:24px;}
+  .final-breakdown{display:flex;flex-direction:column;gap:12px;text-align:left;margin-bottom:22px;}
+  .fb-row{display:flex;align-items:center;gap:12px;}
+  .fb-row .fb-label{width:160px;font-size:13px;font-weight:700;color:var(--ink);flex-shrink:0;}
+  .fb-row .fb-bar-outer{flex:1;height:10px;background:var(--cream-dark);border-radius:6px;overflow:hidden;}
+  .fb-row .fb-bar-inner{height:100%;background:linear-gradient(90deg,var(--gold),var(--green-ok));border-radius:6px;}
+  .fb-row .fb-val{width:52px;text-align:right;font-size:12.5px;font-weight:800;color:var(--muted);}
+  .final-message{background:var(--cream);border-left:5px solid var(--terracotta);border-radius:10px;padding:16px;margin:20px 0;text-align:left;font-size:14px;color:var(--forest-dark);font-weight:600;line-height:1.55;}
+  .final-message.pass{background:#e8f5ee;border-color:var(--green-ok);}
+  .final-message.fail{background:#f8e5e0;border-color:var(--red-bad);}
+  .restart-btn{background:var(--gold);border:none;color:var(--forest-dark);padding:13px 28px;border-radius:10px;font-weight:800;cursor:pointer;font-size:14.5px;margin-top:10px;}
+
+  footer.bottom{text-align:center;color:var(--muted);font-size:12px;padding:20px;}
+  footer.bottom span{color:var(--terracotta);font-weight:700;}
+
+  @media(max-width:700px){
+    .match-grid{grid-template-columns:1fr;}
+    nav.phasenav{gap:5px;}
+    nav.phasenav button{font-size:9.5px;padding:7px 4px;}
+    .fb-choices{grid-template-columns:1fr;}
+    .final-breakdown .fb-row{flex-wrap:wrap;}
+    .fb-row .fb-label{width:100%;}
+    .word-dots{max-height:150px;}
+    .stepper-image{width:200px;height:200px;}
+    .comp-panel{padding:20px 16px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="badge">IELTS Writing · Band 7+ · Academic Style</span>
+    <h1>IELTS Writing — Nominalization &amp; Concession Bridges</h1>
+    <p>Academic nouns · Concession &amp; pivot connectors · Paragraph building · Model answers · 80% to pass</p>
+    <nav class="phasenav" id="phaseNav">
+      <button class="phase-btn active" data-phase="1"><span class="num">SECTION 1</span>Core Words</button>
+      <button class="phase-btn" data-phase="2"><span class="num">SECTION 2</span>Match</button>
+      <button class="phase-btn" data-phase="3"><span class="num">SECTION 3</span>Nominalize</button>
+      <button class="phase-btn" data-phase="4"><span class="num">SECTION 4</span>Concession</button>
+      <button class="phase-btn" data-phase="5"><span class="num">SECTION 5</span>Fill Blank</button>
+      <button class="phase-btn" data-phase="6"><span class="num">SECTION 6</span>Paragraph</button>
+      <button class="phase-btn" data-phase="7"><span class="num">SECTION 7</span>Writing Task</button>
+      <button class="phase-btn" data-phase="8"><span class="num">SECTION 8</span>Final Note</button>
+    </nav>
+    <div class="progress-outer"><div class="progress-inner" id="topProgress"></div></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= PHASE 1 ================= -->
+  <section class="phase active" id="phase1">
+    <div class="phase-title"><span class="bar"></span><h2>Core Words — Academic Writing Vocabulary</h2></div>
+    <p class="phase-sub">20 high-value IELTS Writing words: academic verbs, connectors and noun forms. Study the word, its structure and a full sentence — then repeat it with the microphone.</p>
+    <div class="word-dots" id="wordDots"></div>
+    <div class="stepper-card">
+      <div class="step-tags">
+        <div class="step-tag" id="tag1">1 · Word</div>
+        <div class="step-tag" id="tag2">2 · Structure</div>
+        <div class="step-tag" id="tag3">3 · Sentence</div>
+      </div>
+      <div class="stepper-image" id="stepImage"></div>
+      <div class="stepper-hint" id="stepHint">STEP 1 — LEARN THE WORD</div>
+      <div class="stepper-text" id="stepText"></div>
+      <div class="stepper-controls">
+        <button class="nav-btn ghost" id="prevStepBtn">← Back</button>
+        <button class="speak-btn" id="stepSpeakBtn">🔊</button>
+        <button class="mic-btn small" id="stepMicBtn">🎙️</button>
+        <button class="nav-btn" id="nextStepBtn">Next →</button>
+      </div>
+      <div class="sp-transcript" id="stepTranscript">&nbsp;</div>
+      <div class="sp-feedback" id="stepFeedback">&nbsp;</div>
+      <div style="margin-top:14px;font-size:13px;font-weight:600;color:var(--muted);">
+        ✅ Correct: <span id="wordCorrect">0</span> &nbsp;|&nbsp; ❌ Mistakes: <span id="wordWrong">0</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PHASE 2 ================= -->
+  <section class="phase" id="phase2">
+    <div class="phase-title"><span class="bar"></span><h2>Match the Pair — Word ↔ Definition</h2></div>
+    <p class="phase-sub">Match each academic word with its precise English definition. These are the words you will reuse in your own paragraphs.</p>
+    <div class="fb-progress"><div class="fb-progress-inner" id="matchProgress"></div></div>
+    <div id="matchArea"></div>
+  </section>
+
+  <!-- ================= PHASE 3 ================= -->
+  <section class="phase" id="phase3">
+    <div class="phase-title"><span class="bar"></span><h2>Nominalize It! — Casual → Academic</h2></div>
+    <p class="phase-sub">Read the casual Band 6 sentence and choose the correct academic noun phrase (Band 8). Options are shuffled every time.</p>
+    <div class="fb-progress"><div class="fb-progress-inner" id="nomProgress"></div></div>
+    <div id="nomArea"></div>
+  </section>
+
+  <!-- ================= PHASE 4 ================= -->
+  <section class="phase" id="phase4">
+    <div class="phase-title"><span class="bar"></span><h2>Concession Bridges — Connector Choice</h2></div>
+    <p class="phase-sub">Choose the connector that completes the 3-step concession bridge: Concede → Pivot → Result.</p>
+    <div class="fb-progress"><div class="fb-progress-inner" id="conProgress"></div></div>
+    <div id="conArea"></div>
+  </section>
+
+  <!-- ================= PHASE 5 ================= -->
+  <section class="phase" id="phase5">
+    <div class="phase-title"><span class="bar"></span><h2>Fill the Blank — Word Form</h2></div>
+    <p class="phase-sub">Reading only. Choose the correct word form (noun, verb, adjective or adverb) for each gap.</p>
+    <div class="fb-progress"><div class="fb-progress-inner" id="fbProgress"></div></div>
+    <div id="fbArea"></div>
+  </section>
+
+  <!-- ================= PHASE 6 ================= -->
+  <section class="phase" id="phase6">
+    <div class="phase-title"><span class="bar"></span><h2>Paragraph Builder — Put It in Order</h2></div>
+    <p class="phase-sub">Click the sentences in the correct order to build a coherent Band 8 paragraph. A wrong click costs you the perfect score for that task.</p>
+    <div id="paraArea"></div>
+  </section>
+
+  <!-- ================= PHASE 7 ================= -->
+  <section class="phase" id="phase7">
+    <div class="phase-title"><span class="bar"></span><h2>Writing Task — Compose Your Own Paragraph</h2></div>
+    <p class="phase-sub">Write one body paragraph using a concession bridge and at least two nominalized nouns. Then run the automatic check and compare with the model answer.</p>
+    <div id="compArea"></div>
+  </section>
+
+  <!-- ================= PHASE 8 ================= -->
+  <section class="phase" id="phase8">
+    <div class="phase-title"><span class="bar"></span><h2>Final Note — Final Score</h2></div>
+    <p class="phase-sub">Your overall result for this writing unit. Minimum 80% to pass.</p>
+    <div class="final-wrap" id="finalArea"></div>
+  </section>
+
+</main>
+
+<footer class="bottom">✍️ IELTS Writing · <span>Nominalization &amp; Concession Bridges</span></footer>
+
+<script>
+/* ============================================================
+   SVG ICONS — academic concepts
+   ============================================================ */
+const SVG_ICONS = {
+  nominalization: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0ebe0"/><rect x="16" y="82" width="62" height="36" rx="6" fill="#c1502e"/><text x="47" y="106" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">verb</text><polygon points="86,92 106,92 106,82 126,100 106,118 106,108 86,108" fill="#4a5d23"/><rect x="132" y="68" width="56" height="64" rx="8" fill="#4a5d23"/><text x="160" y="107" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">NOUN</text></svg>`,
+  concede: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0ebe0"/><path d="M 28 46 h72 a8 8 0 0 1 8 8 v32 a8 8 0 0 1 -8 8 h-38 l-18 16 v-16 h-16 a8 8 0 0 1 -8 -8 v-32 a8 8 0 0 1 8 -8 z" fill="#d4a574" stroke="#8a3719" stroke-width="2"/><path d="M 50 70 l10 12 l22 -24" stroke="#2d6a4f" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 104 104 h68 a8 8 0 0 1 8 8 v30 a8 8 0 0 1 -8 8 h-30 l-16 14 v-14 h-22 a8 8 0 0 1 -8 -8 v-30 a8 8 0 0 1 8 -8 z" fill="#4a5d23" opacity="0.85"/></svg>`,
+  refute: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0ebe0"/><path d="M 40 50 h120 a10 10 0 0 1 10 10 v60 a10 10 0 0 1 -10 10 h-60 l-26 24 v-24 h-34 a10 10 0 0 1 -10 -10 v-60 a10 10 0 0 1 10 -10 z" fill="#e8dfc9" stroke="#4a5d23" stroke-width="2"/><line x1="78" y1="74" x2="122" y2="110" stroke="#c1502e" stroke-width="10" stroke-linecap="round"/><line x1="122" y1="74" x2="78" y2="110" stroke="#c1502e" stroke-width="10" stroke-linecap="round"/></svg>`,
+  mitigate: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0ebe0"/><path d="M 100 28 L 100 96" stroke="#c1502e" stroke-width="12" stroke-linecap="round"/><polygon points="76,92 124,92 100,124" fill="#c1502e"/><rect x="40" y="142" width="26" height="28" fill="#4a5d23"/><rect x="86" y="132" width="26" height="38" fill="#4a5d23"/><rect x="132" y="122" width="26" height="48" fill="#4a5d23" opacity="0.45"/></svg>`,
+  exacerbate: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0ebe0"/><path d="M 100 172 L 100 78" stroke="#c1502e" stroke-width="12" stroke-linecap="round"/><polygon points="76,82 124,82 100,34" fill="#c1502e"/><rect x="34" y="140" width="26" height="30" fill="#4a5d23" opacity="0.45"/><rect x="82" y="128" width="26" height="42" fill="#4a5d23" opacity="0.65"/><rect x="130" y="112" width="26" height="58" fill="#4a5d23"/></svg>`,
+  implement: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0ebe0"/><g fill="#4a5d23"><rect x="88" y="30" width="24" height="26" rx="4"/><rect x="88" y="144" width="24" height="26" rx="4"/><rect x="30" y="88" width="26" height="24" rx="4"/><rect x="144" y="88" width="26" height="24" rx="4"/><rect x="48" y="48" width="24" height="24" rx="4" transform="rotate(45 60 60)"/><rect x="128" y="48" width="24" height="24" rx="4" transform="rotate(-45 140 60)"/><rect x="48" y="128" width="24" height="24" rx="4" transform="rotate(-45 60 140)"/><rect x="128" y="128" width="24" height="24" rx="4" transform="rotate(45 140 140)"/></g><circle cx="100" cy="100" r="44" fill="#4a5d23"/><circle cx="100" cy="100" r="17" fill="#f0ebe0"/></svg>`,
+  advocate: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0ebe0"/><rect x="44" y="82" width="46" height="36" rx="6" fill="#8a3719"/><polygon points="90,82 150,42 150,158 90,118" fill="#c1502e" stroke="#8a3719" stroke-width="2"/><path d="M 162 78 Q 180 100 162 122" stroke="#4a5d23" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M 172 60 Q 198 100 172 140" stroke="#4a5d23" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.5"/></svg>`,
+  compelling: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0ebe0"/><path d="M 46 44 h108 a10 10 0 0 1 10 10 v70 a10 10 0 0 1 -10 10 h-52 l-24 22 v-22 h-32 a10 10 0 0 1 -10 -10 v-70 a10 10 0 0 1 10 -10 z" fill="#4a5d23"/><rect x="94" y="60" width="14" height="44" rx="7" fill="#d4a574"/><circle cx="101" cy="118" r="8" fill="#d4a574"/></svg>`,
+  sustainable: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0ebe0"/><circle cx="100" cy="100" r="62" fill="none" stroke="#4a5d23" stroke-width="5" stroke-dasharray="30 18"/><path d="M 100 150 C 58 142 60 84 100 54 C 140 84 142 142 100 150 Z" fill="#2d6a4f"/><path d="M 100 148 L 100 72" stroke="#e8dfc9" stroke-width="4" stroke-linecap="round"/></svg>`,
+  substantial: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0ebe0"/><rect x="40" y="130" width="120" height="34" rx="6" fill="#4a5d23"/><rect x="52" y="92" width="96" height="32" rx="6" fill="#4a5d23" opacity="0.72"/><rect x="64" y="54" width="72" height="30" rx="6" fill="#c1502e"/></svg>`,
+  disparity: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0ebe0"/><rect x="46" y="58" width="34" height="106" rx="6" fill="#4a5d23"/><rect x="120" y="128" width="34" height="36" rx="6" fill="#c1502e"/><line x1="30" y1="164" x2="170" y2="164" stroke="#7a7566" stroke-width="3"/></svg>`,
+  deteriorate: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0ebe0"/><polyline points="34,54 76,86 116,74 158,138" fill="none" stroke="#c1502e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polygon points="140,140 172,150 162,118" fill="#c1502e"/><line x1="28" y1="166" x2="172" y2="166" stroke="#4a5d23" stroke-width="3"/></svg>`,
+  infrastructure: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#d4e4f0"/><rect x="0" y="120" width="200" height="14" fill="#4a5d23"/><path d="M 20 120 Q 100 40 180 120" fill="none" stroke="#c1502e" stroke-width="7"/><line x1="20" y1="120" x2="20" y2="66" stroke="#4a5d23" stroke-width="7"/><line x1="180" y1="120" x2="180" y2="66" stroke="#4a5d23" stroke-width="7"/><line x1="60" y1="120" x2="60" y2="86" stroke="#4a5d23" stroke-width="4"/><line x1="100" y1="120" x2="100" y2="76" stroke="#4a5d23" stroke-width="4"/><line x1="140" y1="120" x2="140" y2="86" stroke="#4a5d23" stroke-width="4"/><rect x="0" y="134" width="200" height="66" fill="#87b8d4"/></svg>`,
+  incentive: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0ebe0"/><circle cx="96" cy="106" r="58" fill="none" stroke="#4a5d23" stroke-width="6"/><circle cx="96" cy="106" r="35" fill="none" stroke="#4a5d23" stroke-width="6"/><circle cx="96" cy="106" r="13" fill="#c1502e"/><line x1="166" y1="36" x2="106" y2="96" stroke="#8a3719" stroke-width="5" stroke-linecap="round"/><polygon points="100,88 84,110 118,104" fill="#8a3719"/></svg>`,
+  accessibility: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0ebe0"/><rect x="40" y="54" width="56" height="102" rx="6" fill="#4a5d23"/><rect x="53" y="70" width="30" height="86" rx="4" fill="#e8dfc9"/><circle cx="96" cy="120" r="8" fill="#c1502e"/><path d="M 112 156 L 164 156 L 164 108" fill="none" stroke="#c1502e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="140" cy="82" r="13" fill="#c1502e"/></svg>`,
+  productivity: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0ebe0"/><rect x="38" y="122" width="30" height="48" fill="#4a5d23" opacity="0.6"/><rect x="86" y="98" width="30" height="72" fill="#4a5d23" opacity="0.8"/><rect x="134" y="66" width="30" height="104" fill="#c1502e"/><polyline points="42,110 72,86 102,96 152,44" fill="none" stroke="#8a3719" stroke-width="4" stroke-dasharray="8 5"/><polygon points="140,48 168,36 158,64" fill="#8a3719"/></svg>`,
+  prevalence: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0ebe0"/><g fill="#4a5d23"><circle cx="50" cy="50" r="10"/><circle cx="90" cy="50" r="10"/><circle cx="130" cy="50" r="10"/><circle cx="170" cy="50" r="10"/><circle cx="50" cy="90" r="10"/><circle cx="90" cy="90" r="10" fill="#c1502e"/><circle cx="130" cy="90" r="10"/><circle cx="170" cy="90" r="10"/><circle cx="50" cy="130" r="10"/><circle cx="90" cy="130" r="10"/><circle cx="130" cy="130" r="10"/><circle cx="170" cy="130" r="10"/><circle cx="50" cy="170" r="10"/><circle cx="90" cy="170" r="10" fill="#c1502e"/><circle cx="130" cy="170" r="10"/><circle cx="170" cy="170" r="10"/></g></svg>`,
+  feasible: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0ebe0"/><circle cx="100" cy="100" r="62" fill="#4a5d23"/><path d="M 70 102 l 20 22 l 42 -46" fill="none" stroke="#f5f1e8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  nonetheless: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0ebe0"/><path d="M 30 142 L 78 142 Q 100 142 100 120 L 100 88 Q 100 68 120 68 L 148 68" fill="none" stroke="#4a5d23" stroke-width="8" stroke-linecap="round"/><polygon points="144,50 174,68 144,86" fill="#c1502e"/><line x1="36" y1="56" x2="74" y2="56" stroke="#c1502e" stroke-width="6" stroke-linecap="round" stroke-dasharray="7 7"/></svg>`,
+  consequently: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0ebe0"/><circle cx="46" cy="100" r="22" fill="#4a5d23"/><text x="46" y="108" font-size="18" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">A</text><polygon points="78,88 100,88 100,76 122,100 100,124 100,112 78,112" fill="#c1502e"/><circle cx="152" cy="100" r="22" fill="#d4a574"/><text x="152" y="108" font-size="18" font-weight="800" fill="#8a3719" text-anchor="middle" font-family="sans-serif">B</text></svg>`
+};
+
+/* ============================================================
+   VOCABULARY — 20 core words
+   ============================================================ */
+const CORE_WORDS = [
+  { word:'Nominalization', svgKey:'nominalization', structure:'The nominalization of a verb', sentence:"The nominalization of 'pollute' gives the noun 'pollution'." },
+  { word:'Concede', svgKey:'concede', structure:'To concede a point', sentence:'Good writers concede a fair point before they refute it.' },
+  { word:'Refute', svgKey:'refute', structure:'To refute the argument', sentence:'The essay refutes the claim that exams are the only fair measure.' },
+  { word:'Mitigate', svgKey:'mitigate', structure:'To mitigate the effects', sentence:'Governments must mitigate the effects of urban air pollution.' },
+  { word:'Exacerbate', svgKey:'exacerbate', structure:'To exacerbate the problem', sentence:'Rapid urbanization exacerbates traffic congestion in major cities.' },
+  { word:'Implement', svgKey:'implement', structure:'To implement a policy', sentence:'Cities should implement stricter recycling policies.' },
+  { word:'Advocate', svgKey:'advocate', structure:'To advocate for change', sentence:'Many economists advocate investment in public transport.' },
+  { word:'Compelling', svgKey:'compelling', structure:'Compelling evidence', sentence:'There is compelling evidence that exercise improves memory.' },
+  { word:'Sustainable', svgKey:'sustainable', structure:'Sustainable development', sentence:'Sustainable urban planning reduces long-term public costs.' },
+  { word:'Substantial', svgKey:'substantial', structure:'A substantial increase', sentence:'Remote work leads to a substantial reduction in office costs.' },
+  { word:'Disparity', svgKey:'disparity', structure:'A wide disparity', sentence:'There is a wide disparity in income between urban and rural regions.' },
+  { word:'Deteriorate', svgKey:'deteriorate', structure:'To deteriorate rapidly', sentence:'Air quality deteriorates rapidly during the winter months.' },
+  { word:'Infrastructure', svgKey:'infrastructure', structure:'Public infrastructure', sentence:'Investment in public infrastructure boosts long-term economic growth.' },
+  { word:'Incentive', svgKey:'incentive', structure:'A financial incentive', sentence:'Tax incentives encourage companies to adopt clean energy.' },
+  { word:'Accessibility', svgKey:'accessibility', structure:'The accessibility of education', sentence:'The accessibility of online education has improved dramatically.' },
+  { word:'Productivity', svgKey:'productivity', structure:'Workplace productivity', sentence:'Flexible schedules can raise workplace productivity.' },
+  { word:'Prevalence', svgKey:'prevalence', structure:'The prevalence of obesity', sentence:'The prevalence of obesity has risen sharply in recent decades.' },
+  { word:'Feasible', svgKey:'feasible', structure:'A feasible solution', sentence:'A complete ban on cars is not feasible in rural areas.' },
+  { word:'Nonetheless', svgKey:'nonetheless', structure:'Nonetheless, the policy works', sentence:'The policy is costly; nonetheless, it is highly effective.' },
+  { word:'Consequently', svgKey:'consequently', structure:'Consequently, results improved', sentence:'Commuting wastes hours; consequently, employees feel exhausted.' }
+];
+
+/* ============================================================
+   MATCH PAIRS
+   ============================================================ */
+const MATCH_PAIRS = [
+  { word:'Nominalization', definition:'Turning a verb or adjective into an abstract noun' },
+  { word:'Concede', definition:'To admit that an opposing point is fair before arguing against it' },
+  { word:'Refute', definition:'To prove that an argument or claim is wrong' },
+  { word:'Mitigate', definition:'To make a problem or its effects less serious' },
+  { word:'Exacerbate', definition:'To make a problem worse' },
+  { word:'Implement', definition:'To put a plan or policy into effect' },
+  { word:'Advocate', definition:'To publicly recommend or support an idea' },
+  { word:'Compelling', definition:'Convincing and very hard to argue against' },
+  { word:'Sustainable', definition:'Able to continue without damaging the future' },
+  { word:'Disparity', definition:'A large and often unfair difference' },
+  { word:'Feasible', definition:'Possible to do in practice' },
+  { word:'Deteriorate', definition:'To become progressively worse' }
+];
+
+/* ============================================================
+   NOMINALIZE — casual sentence → academic noun phrase
+   ============================================================ */
+const NOMINALIZE = [
+  { casual:'People are moving to big cities very quickly.', hint:'(urbanization)',
+    options:['Rapid urbanization','Rapid urbanize','Urban rapidity','Rapidly urbanizing people'], answer:0 },
+  { casual:'The government decided to ban single-use plastics.', hint:'(decision)',
+    options:["The government's decision to ban single-use plastics","The government's decide on single-use plastics","The governmental deciding of plastics","The decided ban of the government"], answer:0 },
+  { casual:'Students rely too much on artificial intelligence tools.', hint:'(over-reliance)',
+    options:["Students' over-reliance on AI tools","Students over-relying too much","The over-rely of students on AI","Excessive reliance students on AI"], answer:0 },
+  { casual:'Online courses are easy to access from anywhere.', hint:'(accessibility)',
+    options:['The accessibility of online courses from anywhere','The accessible of online courses','Online courses access easily','Easy accessing of online courses'], answer:0 },
+  { casual:'Factories burn fossil fuels, so global temperatures rise.', hint:'(burning / rise)',
+    options:['The burning of fossil fuels leads to a rise in global temperatures','Factories burn fossil fuels causes temperatures rise','The burn of fossil fuels leads to rising','Fossil fuels burning rises global temperatures'], answer:0 },
+  { casual:'Fewer people read printed newspapers, so many local publishers have closed.', hint:'(decline / closure)',
+    options:['The decline in print readership has led to the closure of many local publishers','Fewer reading of newspapers closed publishers','The declining readers leads to closures','Printed newspapers are fewer so publishers close'], answer:0 },
+  { casual:'Companies allow staff to work remotely, so employees waste less time commuting.', hint:'(permission / reduction)',
+    options:['Company permission for remote work reduces employee commuting time','Companies permitting remote work reduce commuting','The allowed remote work wastes less time','Permitted remote working is reducing commuting times employees'], answer:0 },
+  { casual:'Many species are disappearing because their habitats are destroyed.', hint:'(destruction / decline)',
+    options:['Habitat destruction is causing a decline in many species','Species disappearing destroys habitats','The disappear of species causes habitat destruction','Destroyed habitats disappear many species'], answer:0 }
+];
+
+/* ============================================================
+   CONCESSION BRIDGES
+   ============================================================ */
+const CONCESSION = [
+  { text:'____ electric vehicles have a higher upfront purchase price, their lower fuel and maintenance costs make them economical over time.',
+    options:['Although','However','Consequently','Therefore'], answer:'Although' },
+  { text:'____, written examinations are efficient to grade and prevent students from relying on group partners.',
+    options:['Admittedly','Although','Therefore','Because'], answer:'Admittedly' },
+  { text:'Written examinations are efficient to grade. ____, timed tests primarily measure short-term memorization rather than real problem-solving.',
+    options:['However','Although','Consequently','Granted'], answer:'However' },
+  { text:'____ space exploration requires billions of dollars, satellite research drives vital climate and medical innovations.',
+    options:['While','However','Therefore','Moreover'], answer:'While' },
+  { text:'Fast food is inexpensive and convenient. ____, regular consumption leads to serious health problems.',
+    options:['Nevertheless','Because','Although','Similarly'], answer:'Nevertheless' },
+  { text:'Strict environmental laws may slow short-term factory output. ____, clean energy policies protect public health and long-term growth.',
+    options:['Nonetheless','Therefore','Whereas','Moreover'], answer:'Nonetheless' },
+  { text:'The policy is expensive to implement. ____, it will substantially reduce urban air pollution.',
+    options:['However','Consequently','Although','Since'], answer:'However' },
+  { text:'Air pollution in the capital is rising sharply. ____, the government must invest heavily in public transport.',
+    options:['Consequently','Although','Nevertheless','Whereas'], answer:'Consequently' },
+  { text:'____, remote work reduces office costs for employers and saves employees hours of commuting.',
+    options:['Admittedly','However','Therefore','While'], answer:'Admittedly' },
+  { text:'Online learning offers considerable flexibility. ____, it requires strong self-discipline and reliable internet access.',
+    options:['Nevertheless','Therefore','Because','Although'], answer:'Nevertheless' }
+];
+
+/* ============================================================
+   FILL THE BLANK — word form
+   ============================================================ */
+const FILL_BLANK = [
+  { prefix:'Rapid', gap:'_____', suffix:'has increased pressure on urban housing.', options:['urbanization','urban','urbanize','urbanely'], answer:'urbanization' },
+  { prefix:"The government's", gap:'_____', suffix:'to ban single-use plastics was widely welcomed.', options:['decision','decide','decisive','decidedly'], answer:'decision' },
+  { prefix:"Students'", gap:'_____', suffix:'on AI tools has raised concerns about critical thinking.', options:['over-reliance','over-reliant','over-rely','over-relying'], answer:'over-reliance' },
+  { prefix:'The', gap:'_____', suffix:'of online courses has transformed higher education.', options:['accessibility','accessible','accessing','accessed'], answer:'accessibility' },
+  { prefix:'Industrial river', gap:'_____', suffix:'causes a decline in aquatic wildlife.', options:['pollution','pollute','polluted','polluting'], answer:'pollution' },
+  { prefix:'Increased public healthcare', gap:'_____', suffix:'leads to higher life expectancy.', options:['investment','invest','investing','investor'], answer:'investment' },
+  { prefix:'Greater workplace', gap:'_____', suffix:'is a direct result of remote working.', options:['productivity','productive','productively','product'], answer:'productivity' },
+  { prefix:'Habitat', gap:'_____', suffix:'is the leading cause of species loss.', options:['destruction','destroy','destructive','destroying'], answer:'destruction' },
+  { prefix:'There is a wide', gap:'_____', suffix:'in income between urban and rural regions.', options:['disparity','disparate','disparately','disparities'], answer:'disparity' },
+  { prefix:'Air quality continues to', gap:'_____', suffix:'during the winter months.', options:['deteriorate','deterioration','deteriorating','deteriorated'], answer:'deteriorate' },
+  { prefix:'Tax', gap:'_____', suffix:'encourage companies to adopt clean energy.', options:['incentives','incentive','incentivize','incentivized'], answer:'incentives' },
+  { prefix:'A complete ban on private cars is not', gap:'_____', suffix:'in rural areas.', options:['feasible','feasibility','feasibly','feasibleness'], answer:'feasible' },
+  { prefix:'Commuting wastes hours;', gap:'_____', suffix:', employees feel exhausted.', options:['consequently','consequent','consequence','consequential'], answer:'consequently' },
+  { prefix:'', gap:'_____', suffix:', the policy has some drawbacks. However, its benefits clearly outweigh them.', options:['Admittedly','Admit','Admitting','Admitted'], answer:'Admittedly' }
+];
+
+/* ============================================================
+   PARAGRAPH BUILDER — ordering tasks
+   ============================================================ */
+const PARAGRAPH_TASKS = [
+  {
+    title:'Concession bridge — car-free city centres',
+    prompt:'Should cities ban private cars from downtown shopping districts? Build the 3-sentence concession paragraph: concede → pivot → result.',
+    sentences:[
+      'Admittedly, shoppers and delivery drivers often value direct car access to downtown stores.',
+      'However, converting central streets into pedestrian zones dramatically reduces air pollution and attracts higher foot traffic.',
+      'As a result, local businesses thrive while residents enjoy a healthier urban environment.'
+    ]
+  },
+  {
+    title:'Concession bridge — project-based assessment',
+    prompt:'Should universities replace traditional exams with project-based assessments? Build the 3-sentence concession paragraph.',
+    sentences:[
+      'Admittedly, written examinations are efficient to grade and prevent students from relying on group partners.',
+      'However, timed tests primarily measure short-term memorization rather than real-world problem-solving skills.',
+      'Consequently, practical projects better prepare graduates for modern workplace challenges.'
+    ]
+  },
+  {
+    title:'Nominalized paragraph — Band 8 style',
+    prompt:'Build a Band 8 paragraph where the actions are condensed into academic noun phrases.',
+    sentences:[
+      'Rapid urbanization has placed enormous pressure on public infrastructure in many developing countries.',
+      'The widespread destruction of natural habitats has also accelerated the decline of numerous species.',
+      'As a result, governments are under growing pressure to implement sustainable environmental policies.'
+    ]
+  }
+];
+
+/* ============================================================
+   WRITING TASKS (composition)
+   ============================================================ */
+const COMP_TASKS = [
+  {
+    prompt:'Some people believe that universities should replace traditional examinations with project-based assessments. To what extent do you agree or disagree?',
+    instructions:[
+      'Write ONE body paragraph (80–120 words).',
+      'Open with a concession: acknowledge a fair point from the opposite side.',
+      'Pivot with However / Nevertheless / Nonetheless.',
+      'Close with Consequently / As a result / Therefore.',
+      'Include at least two nominalized nouns (e.g. investment, productivity, decision).'
+    ],
+    model:'Admittedly, traditional examinations are efficient to grade and prevent students from relying on their group partners. However, timed tests primarily measure short-term memorization rather than the problem-solving skills that employers actually require. Consequently, the replacement of written exams with project-based assessment would better prepare graduates for the demands of the modern workplace.'
+  },
+  {
+    prompt:'Many cities are now banning private cars from their centres. Do the advantages of this policy outweigh the disadvantages?',
+    instructions:[
+      'Write ONE body paragraph (80–120 words).',
+      'Concede a real disadvantage first (Admittedly / Although).',
+      'Pivot with However / Nevertheless / Nonetheless.',
+      'Finish with a result connector that proves your thesis.',
+      'Use at least two nominalized nouns (e.g. congestion, pollution, disruption).'
+    ],
+    model:'Admittedly, a ban on private cars creates considerable inconvenience for shoppers and delivery drivers who depend on direct access to downtown stores. Nevertheless, the conversion of central streets into pedestrian zones dramatically reduces air pollution and significantly increases foot traffic for local businesses. As a result, the long-term economic and health benefits of car-free centres substantially outweigh the short-term disruption.'
+  }
+];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let currentPhase = 1;
+let wordIndex = 0, wordStep = 1, wordCorrect = 0, wordWrong = 0;
+let matchSelected = null, matchMatched = 0, matchScore = 0;
+let nomIndex = 0, nomCorrect = 0, nomWrong = 0, nomAnswered = false;
+let conIndex = 0, conCorrect = 0, conWrong = 0, conAnswered = false;
+let fbIndex = 0, fbCorrect = 0, fbWrong = 0, fbAnswered = false;
+let paraTaskIndex = 0, paraPlaced = 0, paraMistakes = 0, paraScore = 0, paraDone = false;
+let compTaskIndex = 0, compChecks = 0;
+let spRecognition = null;
+
+/* ============================================================
+   SPEECH SYNTHESIS
+   ============================================================ */
+function speak(text) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = 0.88;
+  u.pitch = 1;
+  window.speechSynthesis.speak(u);
+}
+
+/* ============================================================
+   SPEECH RECOGNITION
+   ============================================================ */
+function initRecognition() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return null;
+  const rec = new SR();
+  rec.lang = 'en-US';
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  return rec;
+}
+function normalize(str) {
+  return str.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+}
+function similarity(a, b) {
+  const wa = normalize(a).split(' ').filter(Boolean);
+  const wb = normalize(b).split(' ').filter(Boolean);
+  if (wa.length === 0) return 0;
+  let matches = 0;
+  const used = new Set();
+  wa.forEach(w => {
+    for (let i = 0; i < wb.length; i++) {
+      if (!used.has(i) && wb[i] === w) { matches++; used.add(i); break; }
+    }
+  });
+  return matches / Math.max(wa.length, wb.length);
+}
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function switchPhase(n) {
+  currentPhase = n;
+  document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+  document.getElementById('phase' + n).classList.add('active');
+  document.querySelectorAll('.phase-btn').forEach(b => b.classList.toggle('active', +b.dataset.phase === n));
+  updateTopProgress();
+  if (n === 1) renderWordDots();
+  if (n === 2) renderMatch();
+  if (n === 3) renderNominalize();
+  if (n === 4) renderConcession();
+  if (n === 5) renderFillBlank();
+  if (n === 6) renderParagraph();
+  if (n === 7) renderComposition();
+  if (n === 8) renderFinal();
+}
+function updateTopProgress() {
+  const pct = Math.round(((currentPhase - 1) / 8) * 100);
+  document.getElementById('topProgress').style.width = pct + '%';
+}
+document.getElementById('phaseNav').addEventListener('click', e => {
+  const btn = e.target.closest('.phase-btn');
+  if (btn) switchPhase(+btn.dataset.phase);
+});
+
+/* ============================================================
+   PHASE 1 — CORE WORDS
+   ============================================================ */
+function renderWordDots() {
+  const container = document.getElementById('wordDots');
+  container.innerHTML = '';
+  CORE_WORDS.forEach((w, i) => {
+    const d = document.createElement('div');
+    d.className = 'word-dot' + (i === wordIndex ? ' active' : '');
+    d.textContent = i + 1;
+    d.addEventListener('click', () => { wordIndex = i; wordStep = 1; renderWordStep(); renderWordDots(); });
+    container.appendChild(d);
+  });
+  renderWordStep();
+}
+function renderWordStep() {
+  const w = CORE_WORDS[wordIndex];
+  document.getElementById('tag1').classList.toggle('on', wordStep === 1);
+  document.getElementById('tag2').classList.toggle('on', wordStep === 2);
+  document.getElementById('tag3').classList.toggle('on', wordStep === 3);
+  document.getElementById('stepImage').innerHTML = SVG_ICONS[w.svgKey] || '';
+  let text = '', hint = '';
+  if (wordStep === 1) { text = w.word; hint = 'STEP 1 — LEARN THE WORD'; }
+  else if (wordStep === 2) { text = w.structure; hint = 'STEP 2 — STRUCTURE'; }
+  else { text = w.sentence; hint = 'STEP 3 — SENTENCE'; }
+  document.getElementById('stepHint').textContent = hint;
+  document.getElementById('stepText').textContent = text;
+  document.getElementById('prevStepBtn').disabled = (wordIndex === 0 && wordStep === 1);
+  document.getElementById('nextStepBtn').disabled = (wordIndex === CORE_WORDS.length - 1 && wordStep === 3);
+  document.getElementById('stepTranscript').textContent = '\u00A0';
+  document.getElementById('stepFeedback').textContent = '\u00A0';
+  document.getElementById('stepFeedback').className = 'sp-feedback';
+  document.getElementById('wordCorrect').textContent = wordCorrect;
+  document.getElementById('wordWrong').textContent = wordWrong;
+}
+document.getElementById('prevStepBtn').addEventListener('click', () => {
+  if (wordStep > 1) wordStep--;
+  else if (wordIndex > 0) { wordIndex--; wordStep = 3; }
+  renderWordStep(); renderWordDots();
+});
+document.getElementById('nextStepBtn').addEventListener('click', () => {
+  if (wordStep < 3) wordStep++;
+  else if (wordIndex < CORE_WORDS.length - 1) { wordIndex++; wordStep = 1; }
+  renderWordStep(); renderWordDots();
+});
+document.getElementById('stepSpeakBtn').addEventListener('click', () => {
+  const w = CORE_WORDS[wordIndex];
+  const txt = wordStep === 1 ? w.word : wordStep === 2 ? w.structure : w.sentence;
+  speak(txt);
+});
+document.getElementById('stepMicBtn').addEventListener('click', () => {
+  const w = CORE_WORDS[wordIndex];
+  const target = wordStep === 1 ? w.word : wordStep === 2 ? w.structure : w.sentence;
+  if (!spRecognition) spRecognition = initRecognition();
+  if (!spRecognition) {
+    document.getElementById('stepFeedback').textContent = 'Speech recognition is not supported in this browser.';
+    document.getElementById('stepFeedback').className = 'sp-feedback bad';
+    return;
+  }
+  const btn = document.getElementById('stepMicBtn');
+  btn.classList.add('listening');
+  document.getElementById('stepFeedback').textContent = 'Listening...';
+  document.getElementById('stepFeedback').className = 'sp-feedback';
+  spRecognition.onresult = (e) => {
+    const said = e.results[0][0].transcript;
+    document.getElementById('stepTranscript').textContent = 'You said: "' + said + '"';
+    const sim = similarity(said, target);
+    if (sim >= 0.6) {
+      document.getElementById('stepFeedback').textContent = '✅ Correct! (' + Math.round(sim * 100) + '%)';
+      document.getElementById('stepFeedback').className = 'sp-feedback ok';
+      wordCorrect++;
+    } else {
+      document.getElementById('stepFeedback').textContent = '❌ Try again. Expected: ' + target;
+      document.getElementById('stepFeedback').className = 'sp-feedback bad';
+      wordWrong++;
+    }
+    document.getElementById('wordCorrect').textContent = wordCorrect;
+    document.getElementById('wordWrong').textContent = wordWrong;
+    btn.classList.remove('listening');
+  };
+  spRecognition.onerror = () => { btn.classList.remove('listening'); };
+  spRecognition.onend = () => { btn.classList.remove('listening'); };
+  spRecognition.start();
+});
+
+/* ============================================================
+   PHASE 2 — MATCH
+   ============================================================ */
+function renderMatch() {
+  const area = document.getElementById('matchArea');
+  matchSelected = null;
+  matchMatched = 0;
+  matchScore = 0;
+  const words = MATCH_PAIRS.map((p, i) => ({ text: p.word, idx: i, type: 'word' }));
+  const defs = MATCH_PAIRS.map((p, i) => ({ text: p.definition, idx: i, type: 'def' }));
+  shuffle(words); shuffle(defs);
+  area.innerHTML = '<div class="match-grid" id="matchGrid"></div><div class="match-pair-status" id="matchStatus"></div>';
+  const grid = document.getElementById('matchGrid');
+  words.forEach(w => {
+    const d = document.createElement('div');
+    d.className = 'match-item';
+    d.dataset.idx = w.idx;
+    d.dataset.type = 'word';
+    d.innerHTML = '<span style="margin-right:6px">📌</span>' + w.text;
+    d.addEventListener('click', () => onMatchClick(d));
+    grid.appendChild(d);
+  });
+  defs.forEach(x => {
+    const d = document.createElement('div');
+    d.className = 'match-item def-item';
+    d.dataset.idx = x.idx;
+    d.dataset.type = 'def';
+    d.textContent = x.text;
+    d.addEventListener('click', () => onMatchClick(d));
+    grid.appendChild(d);
+  });
+  updateMatchProgress();
+}
+function onMatchClick(el) {
+  if (el.classList.contains('matched')) return;
+  if (matchSelected === el) { el.classList.remove('selected'); matchSelected = null; return; }
+  if (!matchSelected) { matchSelected = el; el.classList.add('selected'); return; }
+  const a = matchSelected, b = el;
+  if (a.dataset.type === b.dataset.type) {
+    a.classList.remove('selected');
+    matchSelected = b;
+    b.classList.add('selected');
+    return;
+  }
+  if (a.dataset.idx === b.dataset.idx) {
+    a.classList.remove('selected');
+    a.classList.add('matched');
+    b.classList.add('matched');
+    matchMatched++;
+    matchScore++;
+    matchSelected = null;
+    const st = document.getElementById('matchStatus');
+    st.textContent = '✅ Correct match! (' + matchMatched + '/' + MATCH_PAIRS.length + ')';
+    st.style.color = 'var(--green-ok)';
+    updateMatchProgress();
+    if (matchMatched === MATCH_PAIRS.length) {
+      st.textContent = '🎉 All matched! Score: ' + matchScore + '/' + MATCH_PAIRS.length;
+    }
+  } else {
+    a.classList.add('wrong-match');
+    b.classList.add('wrong-match');
+    setTimeout(() => {
+      a.classList.remove('wrong-match', 'selected');
+      b.classList.remove('wrong-match');
+    }, 500);
+    matchSelected = null;
+    const st = document.getElementById('matchStatus');
+    st.textContent = '❌ Not a match. Try again.';
+    st.style.color = 'var(--red-bad)';
+  }
+}
+function updateMatchProgress() {
+  document.getElementById('matchProgress').style.width = (matchMatched / MATCH_PAIRS.length * 100) + '%';
+}
+
+/* ============================================================
+   PHASE 3 — NOMINALIZE
+   ============================================================ */
+function renderNominalize() {
+  nomIndex = 0; nomCorrect = 0; nomWrong = 0; nomAnswered = false;
+  renderNomCard();
+}
+function renderNomCard() {
+  const area = document.getElementById('nomArea');
+  document.getElementById('nomProgress').style.width = (nomIndex / NOMINALIZE.length * 100) + '%';
+  if (nomIndex >= NOMINALIZE.length) {
+    const pct = Math.round(nomCorrect / NOMINALIZE.length * 100);
+    area.innerHTML = `<div class="fb-card summary-card ${pct >= 80 ? 'pass' : 'fail'}">
+      <h3>${pct >= 80 ? '🎉 Section Complete!' : '📚 Keep Practicing!'}</h3>
+      <div class="score-big">${pct}%</div>
+      <div class="score-sub">${nomCorrect} correct out of ${NOMINALIZE.length}</div>
+      <button class="nav-btn" onclick="renderNominalize()">Restart Section</button>
+    </div>`;
+    return;
+  }
+  const item = NOMINALIZE[nomIndex];
+  area.innerHTML = `<div class="fb-card">
+    <div class="fb-top"><div class="fb-num">Item ${nomIndex + 1} of ${NOMINALIZE.length}</div><div class="fb-score">✅ ${nomCorrect} | ❌ ${nomWrong}</div></div>
+    <div class="casual-box"><span class="cb-tag">Casual version — Band 6</span>${item.casual} <em>${item.hint}</em></div>
+    <div class="fb-choices long" id="nomChoices"></div>
+    <div class="fb-feedback" id="nomFeedback"></div>
+  </div>`;
+  const wrap = document.getElementById('nomChoices');
+  const correctText = item.options[item.answer];
+  shuffle([...item.options]).forEach(opt => {
+    const d = document.createElement('div');
+    d.className = 'fb-choice';
+    d.textContent = opt;
+    d.addEventListener('click', () => {
+      if (nomAnswered) return;
+      nomAnswered = true;
+      if (opt === correctText) {
+        d.classList.add('correct');
+        nomCorrect++;
+        document.getElementById('nomFeedback').textContent = '✅ Correct! This is the academic noun phrase.';
+        document.getElementById('nomFeedback').className = 'fb-feedback ok';
+      } else {
+        d.classList.add('wrong');
+        nomWrong++;
+        document.querySelectorAll('#nomChoices .fb-choice').forEach(c => {
+          if (c.textContent === correctText) c.classList.add('correct');
+        });
+        document.getElementById('nomFeedback').textContent = '❌ Not quite. The academic version is highlighted.';
+        document.getElementById('nomFeedback').className = 'fb-feedback bad';
+      }
+      setTimeout(() => { nomIndex++; nomAnswered = false; renderNomCard(); }, 1500);
+    });
+    wrap.appendChild(d);
+  });
+}
+
+/* ============================================================
+   PHASE 4 — CONCESSION
+   ============================================================ */
+function renderConcession() {
+  conIndex = 0; conCorrect = 0; conWrong = 0; conAnswered = false;
+  renderConCard();
+}
+function renderConCard() {
+  const area = document.getElementById('conArea');
+  document.getElementById('conProgress').style.width = (conIndex / CONCESSION.length * 100) + '%';
+  if (conIndex >= CONCESSION.length) {
+    const pct = Math.round(conCorrect / CONCESSION.length * 100);
+    area.innerHTML = `<div class="fb-card summary-card ${pct >= 80 ? 'pass' : 'fail'}">
+      <h3>${pct >= 80 ? '🎉 Section Complete!' : '📚 Keep Practicing!'}</h3>
+      <div class="score-big">${pct}%</div>
+      <div class="score-sub">${conCorrect} correct out of ${CONCESSION.length}</div>
+      <button class="nav-btn" onclick="renderConcession()">Restart Section</button>
+    </div>`;
+    return;
+  }
+  const item = CONCESSION[conIndex];
+  area.innerHTML = `<div class="fb-card">
+    <div class="fb-top"><div class="fb-num">Bridge ${conIndex + 1} of ${CONCESSION.length}</div><div class="fb-score">✅ ${conCorrect} | ❌ ${conWrong}</div></div>
+    <div class="casual-box"><span class="cb-tag red">Complete the concession bridge</span>${item.text}</div>
+    <div class="fb-choices" id="conChoices"></div>
+    <div class="fb-feedback" id="conFeedback"></div>
+  </div>`;
+  const wrap = document.getElementById('conChoices');
+  shuffle([...item.options]).forEach(opt => {
+    const d = document.createElement('div');
+    d.className = 'fb-choice';
+    d.textContent = opt;
+    d.addEventListener('click', () => {
+      if (conAnswered) return;
+      conAnswered = true;
+      if (opt === item.answer) {
+        d.classList.add('correct');
+        conCorrect++;
+        document.getElementById('conFeedback').textContent = '✅ Correct!';
+        document.getElementById('conFeedback').className = 'fb-feedback ok';
+      } else {
+        d.classList.add('wrong');
+        conWrong++;
+        document.querySelectorAll('#conChoices .fb-choice').forEach(c => {
+          if (c.textContent === item.answer) c.classList.add('correct');
+        });
+        document.getElementById('conFeedback').textContent = '❌ Wrong. The right connector is highlighted.';
+        document.getElementById('conFeedback').className = 'fb-feedback bad';
+      }
+      setTimeout(() => { conIndex++; conAnswered = false; renderConCard(); }, 1400);
+    });
+    wrap.appendChild(d);
+  });
+}
+
+/* ============================================================
+   PHASE 5 — FILL THE BLANK
+   ============================================================ */
+function renderFillBlank() {
+  fbIndex = 0; fbCorrect = 0; fbWrong = 0; fbAnswered = false;
+  renderFBCard();
+}
+function renderFBCard() {
+  const area = document.getElementById('fbArea');
+  document.getElementById('fbProgress').style.width = (fbIndex / FILL_BLANK.length * 100) + '%';
+  if (fbIndex >= FILL_BLANK.length) {
+    const pct = Math.round(fbCorrect / FILL_BLANK.length * 100);
+    area.innerHTML = `<div class="fb-card summary-card ${pct >= 80 ? 'pass' : 'fail'}">
+      <h3>${pct >= 80 ? '🎉 Section Complete!' : '📚 Keep Practicing!'}</h3>
+      <div class="score-big">${pct}%</div>
+      <div class="score-sub">${fbCorrect} correct out of ${FILL_BLANK.length}</div>
+      <button class="nav-btn" onclick="renderFillBlank()">Restart Section</button>
+    </div>`;
+    return;
+  }
+  const f = FILL_BLANK[fbIndex];
+  area.innerHTML = `<div class="fb-card">
+    <div class="fb-top"><div class="fb-num">Question ${fbIndex + 1} of ${FILL_BLANK.length}</div><div class="fb-score">✅ ${fbCorrect} | ❌ ${fbWrong}</div></div>
+    <div class="casual-box"><span class="cb-tag">Choose the correct word form</span>${f.prefix} <span style="color:var(--terracotta);font-weight:900;">_____</span> ${f.suffix}</div>
+    <div class="fb-choices" id="fbChoices"></div>
+    <div class="fb-feedback" id="fbFeedback"></div>
+  </div>`;
+  const wrap = document.getElementById('fbChoices');
+  shuffle([...f.options]).forEach(opt => {
+    const d = document.createElement('div');
+    d.className = 'fb-choice';
+    d.textContent = opt;
+    d.addEventListener('click', () => {
+      if (fbAnswered) return;
+      fbAnswered = true;
+      if (opt === f.answer) {
+        d.classList.add('correct');
+        fbCorrect++;
+        document.getElementById('fbFeedback').textContent = '✅ Correct!';
+        document.getElementById('fbFeedback').className = 'fb-feedback ok';
+      } else {
+        d.classList.add('wrong');
+        fbWrong++;
+        document.querySelectorAll('#fbChoices .fb-choice').forEach(c => {
+          if (c.textContent === f.answer) c.classList.add('correct');
+        });
+        document.getElementById('fbFeedback').textContent = '❌ Wrong! The correct form is highlighted.';
+        document.getElementById('fbFeedback').className = 'fb-feedback bad';
+      }
+      setTimeout(() => { fbIndex++; fbAnswered = false; renderFBCard(); }, 1400);
+    });
+    wrap.appendChild(d);
+  });
+}
+
+/* ============================================================
+   PHASE 6 — PARAGRAPH BUILDER
+   ============================================================ */
+function renderParagraph() {
+  paraTaskIndex = 0;
+  paraScore = 0;
+  renderParaTask();
+}
+function renderParaTask() {
+  const area = document.getElementById('paraArea');
+  if (paraTaskIndex >= PARAGRAPH_TASKS.length) {
+    const pct = Math.round(paraScore / PARAGRAPH_TASKS.length * 100);
+    area.innerHTML = `<div class="fb-card summary-card ${pct >= 67 ? 'pass' : 'fail'}">
+      <h3>${pct >= 67 ? '🎉 Section Complete!' : '📚 Keep Practicing!'}</h3>
+      <div class="score-big">${pct}%</div>
+      <div class="score-sub">${paraScore} of ${PARAGRAPH_TASKS.length} paragraphs built with no mistakes</div>
+      <button class="nav-btn" onclick="renderParagraph()">Restart Section</button>
+    </div>`;
+    return;
+  }
+  const task = PARAGRAPH_TASKS[paraTaskIndex];
+  paraPlaced = 0;
+  paraMistakes = 0;
+  paraDone = false;
+
+  let html = `<div class="fb-card">
+    <div class="fb-top"><div class="fb-num">Task ${paraTaskIndex + 1} of ${PARAGRAPH_TASKS.length}</div><div class="fb-score">Perfect tasks: ${paraScore}</div></div>
+    <div class="order-prompt"><span class="op-tag">${task.title}</span>${task.prompt}</div>
+    <div class="order-slots" id="orderSlots">`;
+  task.sentences.forEach((s, i) => {
+    html += `<div class="order-slot" id="slot${i}"><span class="slot-num">${i + 1}</span><span class="slot-text">Drop sentence ${i + 1} here…</span></div>`;
+  });
+  html += `</div><div class="order-pool" id="orderPool"></div>
+    <div class="order-status" id="orderStatus">Click the sentences below in the correct order.</div>
+    <div style="text-align:center;margin-top:18px"><button class="nav-btn" id="orderNextBtn" style="display:none">Next Task →</button></div>
+  </div>`;
+  area.innerHTML = html;
+
+  const pool = document.getElementById('orderPool');
+  const chips = task.sentences.map((s, i) => ({ text: s, idx: i }));
+  shuffle(chips).forEach(chip => {
+    const b = document.createElement('div');
+    b.className = 'order-chip';
+    b.dataset.idx = chip.idx;
+    b.textContent = chip.text;
+    b.addEventListener('click', () => onOrderClick(b, task));
+    pool.appendChild(b);
+  });
+
+  document.getElementById('orderNextBtn').addEventListener('click', () => {
+    paraTaskIndex++;
+    renderParaTask();
+  });
+}
+function onOrderClick(chip, task) {
+  if (paraDone) return;
+  const idx = +chip.dataset.idx;
+  if (idx === paraPlaced) {
+    const slot = document.getElementById('slot' + idx);
+    slot.classList.add('filled');
+    slot.querySelector('.slot-text').textContent = chip.text;
+    chip.classList.add('used');
+    paraPlaced++;
+    const st = document.getElementById('orderStatus');
+    st.style.color = 'var(--green-ok)';
+    st.textContent = '✅ Correct! (' + paraPlaced + '/' + task.sentences.length + ')';
+    if (paraPlaced === task.sentences.length) {
+      paraDone = true;
+      if (paraMistakes === 0) {
+        paraScore++;
+        st.textContent = '🎉 Perfect paragraph — no mistakes!';
+      } else {
+        st.textContent = '✅ Paragraph complete, but with ' + paraMistakes + ' wrong attempt(s).';
+      }
+      const btn = document.getElementById('orderNextBtn');
+      btn.style.display = 'inline-block';
+      btn.textContent = (paraTaskIndex < PARAGRAPH_TASKS.length - 1) ? 'Next Task →' : 'See Results →';
+    }
+  } else {
+    paraMistakes++;
+    chip.classList.add('wrong');
+    setTimeout(() => chip.classList.remove('wrong'), 400);
+    const st = document.getElementById('orderStatus');
+    st.style.color = 'var(--red-bad)';
+    st.textContent = '❌ Not the next sentence. Look for the concession / pivot / result order.';
+  }
+}
+
+/* ============================================================
+   PHASE 7 — COMPOSITION
+   ============================================================ */
+function renderComposition() {
+  const area = document.getElementById('compArea');
+  const t = COMP_TASKS[compTaskIndex];
+  area.innerHTML = `<div class="comp-panel">
+    <div class="comp-prompt"><span class="p-tag">IELTS Writing Task 2 — Practice Prompt ${compTaskIndex + 1}</span>${t.prompt}</div>
+    <ul class="comp-tasklist">${t.instructions.map(i => `<li>${i}</li>`).join('')}</ul>
+    <textarea class="comp-textarea" id="compText" placeholder="Write your body paragraph here…"></textarea>
+    <div class="comp-meta"><span id="compWordCount">0 words</span><span>Target: 80–120 words</span></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+      <button class="nav-btn" id="compCheckBtn">Check my paragraph</button>
+      <button class="nav-btn ghost" id="compModelBtn">Show model answer</button>
+      <button class="nav-btn ghost" id="compSwitchBtn">Switch prompt</button>
+    </div>
+    <div class="comp-checks" id="compChecks"></div>
+    <div class="model-answer" id="compModel"><span class="ma-tag">Model Answer — Band 8</span>${t.model}</div>
+  </div>`;
+
+  const ta = document.getElementById('compText');
+  const wcEl = document.getElementById('compWordCount');
+  ta.addEventListener('input', () => {
+    const n = ta.value.trim() ? ta.value.trim().split(/\s+/).filter(Boolean).length : 0;
+    wcEl.textContent = n + ' word' + (n === 1 ? '' : 's');
+    wcEl.className = (n >= 80 && n <= 130) ? 'wc-ok' : (n > 0 ? 'wc-bad' : '');
+  });
+
+  document.getElementById('compCheckBtn').addEventListener('click', checkComposition);
+  document.getElementById('compModelBtn').addEventListener('click', () => {
+    document.getElementById('compModel').classList.toggle('show');
+  });
+  document.getElementById('compSwitchBtn').addEventListener('click', () => {
+    compTaskIndex = (compTaskIndex + 1) % COMP_TASKS.length;
+    renderComposition();
+  });
+}
+function checkComposition() {
+  const txt = document.getElementById('compText').value.trim();
+  const low = txt.toLowerCase();
+  const wc = txt ? txt.split(/\s+/).filter(Boolean).length : 0;
+
+  const hasConcede = /(admittedly|granted|it is true that|although|even though|while\b)/.test(low);
+  const hasPivot = /(however|nevertheless|nonetheless|\byet\b|on the other hand)/.test(low);
+  const hasResult = /(consequently|as a result|therefore|\bthus\b|\bhence\b)/.test(low);
+  const nomMatches = low.match(/\b\w+(tion|sion|ment|ance|ence|ity|ness)\b/g) || [];
+  const uniqNom = new Set(nomMatches);
+  const hasNom = uniqNom.size >= 2;
+
+  const checks = [
+    { label: 'Length: at least 60 words (' + wc + ' written)', ok: wc >= 60 },
+    { label: 'Concession marker used — Admittedly / Although / While / It is true that', ok: hasConcede },
+    { label: 'Pivot connector used — However / Nevertheless / Nonetheless', ok: hasPivot },
+    { label: 'Result connector used — Consequently / As a result / Therefore', ok: hasResult },
+    { label: 'At least 2 nominalized nouns — e.g. -tion, -ment, -ance, -ity (' + uniqNom.size + ' found)', ok: hasNom }
+  ];
+
+  compChecks = checks.filter(c => c.ok).length;
+
+  const wrap = document.getElementById('compChecks');
+  wrap.innerHTML = checks.map(c =>
+    `<div class="check-item ${c.ok ? 'ok' : 'no'}"><span class="ci-icon">${c.ok ? '✔' : '✘'}</span><span>${c.label}</span></div>`
+  ).join('') +
+  `<div class="check-item ${compChecks === 5 ? 'ok' : 'no'}" style="justify-content:center;font-weight:800;">
+     Score: ${compChecks} / 5 criteria met
+   </div>`;
+}
+
+/* ============================================================
+   PHASE 8 — FINAL
+   ============================================================ */
+function renderFinal() {
+  const areas = [
+    { name: 'Core Words', correct: Math.min(wordCorrect, CORE_WORDS.length), total: CORE_WORDS.length },
+    { name: 'Match', correct: matchScore, total: MATCH_PAIRS.length },
+    { name: 'Nominalize', correct: nomCorrect, total: NOMINALIZE.length },
+    { name: 'Concession', correct: conCorrect, total: CONCESSION.length },
+    { name: 'Fill Blank', correct: fbCorrect, total: FILL_BLANK.length },
+    { name: 'Paragraph Builder', correct: paraScore, total: PARAGRAPH_TASKS.length },
+    { name: 'Writing Task', correct: compChecks, total: 5 }
+  ];
+  const totalCorrect = areas.reduce((s, a) => s + a.correct, 0);
+  const totalPossible = areas.reduce((s, a) => s + a.total, 0);
+  const pct = Math.round(totalCorrect / totalPossible * 100);
+  const pass = pct >= 80;
+
+  let html = `<div class="final-card">
+    <h3>${pass ? '🎉 Congratulations!' : '📚 Keep Practicing'}</h3>
+    <div class="final-score-big">${pct}%</div>
+    <div class="final-score-sub">${totalCorrect} correct out of ${totalPossible} total</div>
+    <div class="final-breakdown">`;
+  areas.forEach(a => {
+    const p = a.total ? Math.round(a.correct / a.total * 100) : 0;
+    html += `<div class="fb-row"><div class="fb-label">${a.name}</div><div class="fb-bar-outer"><div class="fb-bar-inner" style="width:${p}%"></div></div><div class="fb-val">${p}%</div></div>`;
+  });
+  html += `</div>
+    <div class="final-message ${pass ? 'pass' : 'fail'}">
+      ${pass
+        ? '✅ You passed the IELTS Writing unit on Nominalization &amp; Concession Bridges. Remember: concede → pivot → result, and turn your verbs into academic nouns.'
+        : '❌ You need 80% to pass. Review Sections 3, 4 and 6, then write another paragraph in Section 7.'}
+    </div>
+    <button class="restart-btn" onclick="restartAll()">Restart Everything</button>
+  </div>`;
+  document.getElementById('finalArea').innerHTML = html;
+}
+
+function restartAll() {
+  wordIndex = 0; wordStep = 1; wordCorrect = 0; wordWrong = 0;
+  matchScore = 0; matchMatched = 0;
+  nomIndex = 0; nomCorrect = 0; nomWrong = 0; nomAnswered = false;
+  conIndex = 0; conCorrect = 0; conWrong = 0; conAnswered = false;
+  fbIndex = 0; fbCorrect = 0; fbWrong = 0; fbAnswered = false;
+  paraTaskIndex = 0; paraScore = 0;
+  compTaskIndex = 0; compChecks = 0;
+  switchPhase(1);
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+window.addEventListener('load', () => {
+  switchPhase(1);
+  updateTopProgress();
+});
+</script>
+</body>
+</html>
